@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graf SPBU Kudus</title>
+  <meta name="description" content="Kalkulator rute terpendek antar 20 SPBU Kabupaten Kudus dengan metode Dijkstra, termasuk pasangan SPBU terdekat dan terjauh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Teori Graf · Metode Dijkstra</p>
+      <h1>Graf Jaringan SPBU Kabupaten Kudus</h1>
+      <p class="lead">20 SPBU sebagai simpul, 22 sisi berbobot jarak jalan (km). Pilih dua SPBU untuk menghitung rute terpendek, atau cari pasangan terdekat dan terjauh.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="panel">
+      <section class="card">
+        <h2>Hitung rute antar SPBU</h2>
+        <div class="field">
+          <label for="asal">SPBU asal</label>
+          <select id="asal"></select>
+        </div>
+        <button type="button" id="tukar" class="swap" aria-label="Tukar asal dan tujuan" title="Tukar asal dan tujuan">⇅</button>
+        <div class="field">
+          <label for="tujuan">SPBU tujuan</label>
+          <select id="tujuan"></select>
+        </div>
+        <div class="field">
+          <label for="mode">Jenis rute</label>
+          <select id="mode">
+            <option value="terdekat">Jarak terdekat (Dijkstra)</option>
+            <option value="terjauh">Jarak terjauh (tanpa ulang SPBU)</option>
+          </select>
+        </div>
+        <p class="hint">Bisa juga klik titik di peta: klik pertama = asal, klik kedua = tujuan.</p>
+      </section>
+
+      <section class="card">
+        <h2>Terdekat &amp; terjauh</h2>
+        <div class="field">
+          <label for="jenis">Tampilkan</label>
+          <select id="jenis">
+            <option value="terdekat">Jarak terdekat</option>
+            <option value="terjauh">Jarak terjauh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cakupan">Dari</label>
+          <select id="cakupan"></select>
+        </div>
+        <ol id="peringkat" class="ranking"></ol>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="result card" id="hasil" aria-live="polite"></div>
+
+      <div class="map card">
+        <div class="map-bar">
+          <span class="legend"><i class="lg-edge"></i>Sisi graf (km)</span>
+          <span class="legend"><i class="lg-path"></i>Rute terpilih</span>
+          <label class="toggle"><input type="checkbox" id="tampilPeta" checked> Peta latar</label>
+        </div>
+        <div class="map-scroll">
+          <svg id="graf" viewBox="0 0 2112 1232" role="img" aria-label="Graf SPBU di atas peta Kudus"></svg>
+        </div>
+      </div>
+
+      <details class="card" id="langkahBox">
+        <summary>Langkah Dijkstra dari SPBU asal</summary>
+        <div class="table-scroll"><table id="langkah"></table></div>
+        <p class="note">"Lewat" = SPBU pendahulu. Rute ke tujuan ditelusuri balik dari kolom ini.</p>
+      </details>
+
+      <details class="card">
+        <summary>Matriks jarak rute Dijkstra (km)</summary>
+        <p class="note">Baris = asal, kolom = tujuan. Klik sel untuk menampilkan rutenya. Hijau = terdekat, merah = terjauh di tiap baris.</p>
+        <div class="table-scroll"><table id="matriks" class="matrix"></table></div>
+      </details>
+
+      <details class="card">
+        <summary>Tabel 22 sisi graf</summary>
+        <div class="table-scroll"><table id="tabelSisi"></table></div>
+        <p class="note">Jalan = rute mobil terpendek (OSRM + OpenStreetMap). Waktu tempuh perkiraan.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Data: Graf_SPBU_Kudus_Dijkstra.pptx · Koordinat Google Maps · Peta dasar © OpenStreetMap contributors
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
